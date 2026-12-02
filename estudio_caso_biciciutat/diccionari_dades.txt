@@ -1,0 +1,106 @@
+BiciCiutat | diccionari_dades.txt
+==============================================================================
+Dades fictícies per avaluar; no representen operacions reals.
+Viatges iniciats i manteniments registrats durant 2025. Els perfils poden haver-se donat d’alta abans.
+
+ABAST I CONVENCIONS
+- La finalització del viatge s’obté sumant durada_min a data_hora_inici. La durada inclou pauses; distancia_km és una estimació del recorregut.
+- El registre no inclou inventari inicial, moviments de redistribució ni intents de lloguer fallits. Els fluxos observats no equivalen a l’estoc de bicicletes o a tota la demanda.
+- usuari_id buit significa compte no identificat, no necessàriament usuari Ocasional. Els perfils Abonat i Ocasional es coneixen només per als comptes identificats.
+- dies_fora_servei es compta des de les 00:00 de data_manteniment fins a les 00:00 de la data final, exclosa. Un zero indica revisió sense immobilització de dies complets.
+- La flota pot canviar d’estació entre viatges per redistribucions no incloses. cost_eur és el cost observat de manteniment; no hi ha quilometratge anterior a 2025.
+
+FORMAT
+CSV en UTF-8, separats per comes. Hi ha petites inconsistències de format intencionades. Els valors extrems requereixen interpretació, no eliminació automàtica. Consulta el diccionari i el model relacional.
+Els identificadors són text. Els buits es reserven a claus opcionals o dates de baixa obertes. Les dates amb barres segueixen dia/mes/any. Els decimals amb coma són camps entre cometes dins del CSV.
+
+estacions.csv
+------------------------------------------------------------------------------
+Una estació i la seva capacitat física.
+PK: estacio_id
+  estacio_id [text; PK]
+    Identificador únic del registre.
+  barri [nominal; -]
+    Identificador descriptiu del barri.
+  tipus_zona [nominal; -]
+    Tipus d’entorn urbà.
+  capacitat_ancoratges [enter; -]
+    Nombre de places d’ancoratge; no és l’estoc inicial.
+  proximitat_transport [ordinal; -]
+    Categoria ordinal de proximitat al transport públic.
+    Baixa < Mitjana < Alta
+
+usuaris.csv
+------------------------------------------------------------------------------
+Un compte registrat, amb viatges o sense.
+PK: usuari_id
+  usuari_id [text; PK]
+    Identificador únic del registre.
+  tipus_usuari [nominal; -]
+    Abonat o Ocasional, per als comptes identificats.
+  data_alta [data; -]
+    Data d’alta del compte.
+  pla [nominal; -]
+    Modalitat de pagament; no conté imports cobrats.
+  franja_edat [ordinal; -]
+    Franja ordinal d’edat del perfil.
+    18-25 < 26-35 < 36-50 < 51+
+
+bicicletes.csv
+------------------------------------------------------------------------------
+Una bicicleta individual de la flota.
+PK: bicicleta_id
+  bicicleta_id [text; PK]
+    Identificador únic del registre.
+  tipus_bicicleta [nominal; -]
+    Mecànica o Elèctrica.
+  data_alta [data; -]
+    Entrada de la bicicleta en servei.
+
+viatges.csv
+------------------------------------------------------------------------------
+Un viatge, amb usuari identificat o sense.
+PK: viatge_id
+  viatge_id [text; PK]
+    Identificador únic del registre.
+  usuari_id [text; FK?]
+    Referència a usuaris.usuari_id. Pot estar buit.
+  bicicleta_id [text; FK]
+    Referència a bicicletes.bicicleta_id.
+  estacio_origen_id [text; FK]
+    Referència a estacions.estacio_id.
+  estacio_desti_id [text; FK]
+    Referència a estacions.estacio_id.
+  data_hora_inici [data/hora; -]
+    Moment de sortida de l’estació d’origen.
+  durada_min [decimal; -]
+    Minuts fins al retorn, incloses les pauses.
+  distancia_km [decimal; -]
+    Distància estimada del recorregut en quilòmetres.
+
+manteniment.csv
+------------------------------------------------------------------------------
+Una intervenció i la immobilització associada.
+PK: manteniment_id
+  manteniment_id [text; PK]
+    Identificador únic del registre.
+  bicicleta_id [text; FK]
+    Referència a bicicletes.bicicleta_id.
+  data_manteniment [data; -]
+    Data de la intervenció; les immobilitzacions de dies complets comencen a les 00:00.
+  tipus_manteniment [nominal; -]
+    Preventiu, Avaria o Revisió.
+  cost_eur [decimal; -]
+    Cost observat de la intervenció en euros.
+  dies_fora_servei [enter; -]
+    Dies complets d’immobilització; zero per a una actuació sense retirada de dies complets.
+
+MODEL RELACIONAL
+usuaris.usuari_id (0..1)  --  (0..N) viatges.usuari_id
+bicicletes.bicicleta_id (1)  --  (0..N) viatges.bicicleta_id
+estacions.estacio_id (1)  --  (0..N) viatges.estacio_origen_id
+estacions.estacio_id (1)  --  (0..N) viatges.estacio_desti_id
+bicicletes.bicicleta_id (1)  --  (0..N) manteniment.bicicleta_id
+
+PK: clau primària. FK: clau forana. UQ: valor únic. FK?: admet buit.
+0..N: zero o més registres. Els tipus són lògics, després de la neteja.

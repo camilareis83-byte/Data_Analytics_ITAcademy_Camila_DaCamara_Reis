@@ -1,0 +1,55 @@
+estacio_id,barri,tipus_zona,capacitat_ancoratges,proximitat_transport
+E001,Sant Andreu,Residencial,27,Mitjana
+E002,Gracia,Residencial,25,Baixa
+E003,Horta,Residencial,28,Baixa
+E004,Clot,Residencial,22,Mitjana
+E005,Clot,Residencial,19,Mitjana
+E006,Horta,Residencial,26,Alta
+E007,Les Corts,Residencial,22,Mitjana
+E008,Les Corts,Residencial,20,Mitjana
+E009,Horta,Residencial,30,Mitjana
+E010,Les Corts,Residencial,30,Mitjana
+E011,Sants,Residencial,22,Mitjana
+E012,Sant Andreu,Residencial,30,Baixa
+E013,Les Corts,Residencial,19,Mitjana
+E014,Les Corts,Residencial,22,Baixa
+E015,Gracia,Residencial,30,Alta
+E016,Les Corts,Residencial,16,Mitjana
+E017,Glories,Oficines,24,Alta
+E018,Glories,Oficines,33,Alta
+E019,Eixample Dret,Oficines,32,Alta
+E020,Zona Franca,Oficines,24,Alta
+E021,Glories,Oficines,20,Alta
+E022,Zona Franca,Oficines,35,Alta
+E023,Eixample Dret,Oficines,20,Mitjana
+E024,Diagonal,Oficines,30,Alta
+E025,22@,Oficines,25,Alta
+E026,Eixample Dret,Oficines,26,Alta
+E027,Born,Centre,27,Alta
+E028,Eixample,Centre,36,Alta
+E029,Eixample,Centre,40,Alta
+E030,Gotic,Centre,27,Alta
+E031,Born,Centre,25,Alta
+E032,Born,Centre,34,Alta
+E033,Gotic,Centre,29,Alta
+E034,Eixample,Centre,39,Alta
+E035,Eixample,Centre,40,Alta
+E036,Born,Centre,36,Alta
+E037,Eixample,Centre,28,Alta
+E038,Universitat,Universitària,19,Mitjana
+E039,Mundet,Universitària,20,Mitjana
+E040,Mundet,Universitària,20,Mitjana
+E041,Poblenou Campus,Universitària,21,Baixa
+E042,Poblenou Campus,Universitària,24,Mitjana
+E043,Poblenou Campus,Universitària,27,Alta
+E044,Mundet,Universitària,31,Alta
+E045,Pedralbes,Universitària,26,Alta
+E046,Montjuic,Turística,30,Mitjana
+E047,Barceloneta,Turística,23,Baixa
+E048,Montjuic,Turística,19,Mitjana
+E049,Port,Turística,21,Alta
+E050,Barceloneta,Turística,18,Mitjana
+E051,Sagrada Familia,Turística,21,Alta
+E052,Sagrada Familia,Turística,25,Mitjana
+E053,Barceloneta,Turística,24,Alta
+E054,Barceloneta,Turística,23,Mitjana
